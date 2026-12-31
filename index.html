@@ -4,49 +4,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vercel HTML Test</title>
+  <title>Truepick embed test</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <main>
-    <h1>Vercel HTML Test</h1>
-    <p>This is a minimal static HTML project deployed on Vercel.</p>
-    <button id="test-btn">Test JavaScript</button>
-    <p id="output"></p>
+    <header class="page-head">
+      <h1>Truepick embed test</h1>
+      <p>
+        Every box below is one way of putting Truepick jobs on a website. The code in each box is
+        what Truepick's own <em>Embed</em> dialog gives, pasted as it is.
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Truepick</dt>
+          <dd>app.truepick.ai (production)</dd>
+        </div>
+        <div>
+          <dt>Workspace</dt>
+          <dd>Royal Ford (test workspace)</dd>
+        </div>
+        <div>
+          <dt>This website</dt>
+          <dd id="site-host">unknown</dd>
+        </div>
+      </dl>
+    </header>
 
-    <iframe
-      src="https://truepick.ai/en/job-list/067b602c-b58c-412b-9b96-bf12bdb49e70/embed?apiKey=et_TVTZ1WOQ_LAMw-54dMDoe843Ns7F_-aV"
-      width="100%" height="600px" frameborder="0" style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
-      title="Job Details">
-    </iframe>
+    <section class="summary" aria-live="polite">
+      <h2>Automatic check</h2>
+      <p id="summary-text">Checking each embed with Truepick…</p>
+      <table id="summary-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Embed</th>
+            <th scope="col">Truepick answered</th>
+            <th scope="col">May this website show it?</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">
+        A browser never says why a frame is empty. This check asks Truepick directly and reads its
+        answer, so an empty frame comes with a reason.
+      </p>
+    </section>
 
-    <h2>Job Listings</h2>
-    <iframe src="https://truepick.ai/en/job-list/embed?apiKey=et_TVTZ1WOQ_LAMw-54dMDoe843Ns7F_-aV" width="100%"
-      height="600px" frameborder="0" style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
-      title="Job Listings">
-    </iframe>
+    <h2 class="group">Embeds that should show jobs</h2>
 
-    <iframe id="radixhr-embed-4b89461a-bca7-4324-bb47-5e6cfd8f0e31"
-      src="https://radixhr.dev/careers/2be1d02b-7b78-4b99-8835-2ea82142c0aa/4b89461a-bca7-4324-bb47-5e6cfd8f0e31/embed?token=emb_8EZc8zOtzTDf89yNih2CdcMs57DbxqcA"
-      width="100%" height="900px" frameborder="0"
-      style="border: 0; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);" title="Job Details">
-    </iframe>
-    <script>
-      window.addEventListener('message', function (event) {
-        var data = event.data;
-        if (!data || data.source !== 'radixhr-embed') return;
-        var frame = document.getElementById('radixhr-embed-4b89461a-bca7-4324-bb47-5e6cfd8f0e31');
-        if (!frame || event.source !== frame.contentWindow) return;
-        if (data.type === 'resize' && data.height) {
-          frame.style.height = data.height + 'px';
-        }
-        if (data.type === 'scroll') {
-          var top = frame.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({ top: top + (data.offset || 0), behavior: 'smooth' });
-        }
-      });
-    </script>
+    <article class="embed" data-expect="list">
+      <h3>1. Job listings, English</h3>
+      <p class="expect"><strong>You should see:</strong> "Available Positions" and the workspace's public jobs as cards.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="100%"
+        height="600px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Listings">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="list">
+      <h3>2. Job listings, Arabic</h3>
+      <p class="expect"><strong>You should see:</strong> the same jobs with Arabic headings, laid out right to left.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/ar/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="100%"
+        height="600px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Listings">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="list">
+      <h3>3. Job listings, one job per page</h3>
+      <p class="expect"><strong>You should see:</strong> one job card, "Page 1 of 3", and working Previous and Next buttons.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS&pageSize=1"
+        width="100%"
+        height="600px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Listings">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="job">
+      <h3>4. One job with its apply form, English</h3>
+      <p class="expect"><strong>You should see:</strong> "Junior Node.js Developer" at Royal Ford, its description, and the apply form at the bottom.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/43709fc3-0f0f-4cf8-9c94-edc7f20589c4/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="100%"
+        height="900px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Details">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="job">
+      <h3>5. One job with its apply form, Arabic</h3>
+      <p class="expect"><strong>You should see:</strong> "Senior React Developer" with Arabic labels, laid out right to left.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/ar/job-list/0e67bbb4-d177-435b-81e6-7213b756351f/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="100%"
+        height="900px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Details">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="job">
+      <h3>6. One job in a phone-width frame</h3>
+      <p class="expect"><strong>You should see:</strong> the same job fitted into 380 pixels, with nothing cut off at the sides.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/43709fc3-0f0f-4cf8-9c94-edc7f20589c4/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="380px"
+        height="700px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Details">
+      </iframe>
+    </article>
+
+    <h2 class="group">Embeds that must not show jobs</h2>
+
+    <article class="embed" data-expect="unavailable">
+      <h3>7. Wrong token</h3>
+      <p class="expect"><strong>You should see:</strong> an empty frame or "Embed unavailable". No jobs.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/embed?apiKey=et_wrong_token_000000000000000000"
+        width="100%"
+        height="320px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Listings">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="unavailable">
+      <h3>8. No token</h3>
+      <p class="expect"><strong>You should see:</strong> an empty frame or "Embed unavailable". No jobs.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/embed"
+        width="100%"
+        height="320px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Listings">
+      </iframe>
+    </article>
+
+    <article class="embed" data-expect="unavailable">
+      <h3>9. Another company's job with this workspace's token</h3>
+      <p class="expect"><strong>You should see:</strong> an empty frame or "Embed unavailable". The other company's job must not appear.</p>
+      <p class="status" data-state="wait">Checking…</p>
+      <iframe
+        src="https://app.truepick.ai/en/job-list/067b602c-b58c-412b-9b96-bf12bdb49e70/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+        width="100%"
+        height="320px"
+        frameborder="0"
+        style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+        title="Job Details">
+      </iframe>
+    </article>
+
+    <h2 class="group">To try by hand</h2>
+    <ul class="manual">
+      <li>In box 1, click a job card. The job should open inside the frame.</li>
+      <li>In box 3, press Next and Previous. The page number should change and the frame should stay on Truepick.</li>
+      <li>In box 4, upload a CV and send the form. It creates a real application in Royal Ford, so remove it afterwards.</li>
+      <li>Open this page on a phone and check that the frames can be scrolled.</li>
+    </ul>
+
+    <h2 class="group">Other product</h2>
+
+    <article class="embed">
+      <h3>RadixHR careers embed</h3>
+      <p class="expect">Kept from the earlier version of this page. It is not part of the Truepick check.</p>
+      <iframe id="radixhr-embed-4b89461a-bca7-4324-bb47-5e6cfd8f0e31"
+        src="https://radixhr.dev/careers/2be1d02b-7b78-4b99-8835-2ea82142c0aa/4b89461a-bca7-4324-bb47-5e6cfd8f0e31/embed?token=emb_8EZc8zOtzTDf89yNih2CdcMs57DbxqcA"
+        width="100%" height="900px" frameborder="0"
+        style="border: 0; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);" title="Job Details">
+      </iframe>
+      <script>
+        window.addEventListener('message', function (event) {
+          var data = event.data;
+          if (!data || data.source !== 'radixhr-embed') return;
+          var frame = document.getElementById('radixhr-embed-4b89461a-bca7-4324-bb47-5e6cfd8f0e31');
+          if (!frame || event.source !== frame.contentWindow) return;
+          if (data.type === 'resize' && data.height) {
+            frame.style.height = data.height + 'px';
+          }
+          if (data.type === 'scroll') {
+            var top = frame.getBoundingClientRect().top + window.pageYOffset;
+            window.scrollTo({ top: top + (data.offset || 0), behavior: 'smooth' });
+          }
+        });
+      </script>
+    </article>
   </main>
   <script src="script.js"></script>
 </body>
