@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="css-wordpress" media="not all">
+    /* What common WordPress themes and CSS resets ship. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 62.5%; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; line-height: 1.8; color: #3a3a3a; }
+    h1, h2, h3 { font-family: "Trebuchet MS", sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+    a { color: #b5121b; text-decoration: underline wavy; }
+    button { border-radius: 0; text-transform: uppercase; }
+    embed, iframe, object, video { max-width: 100%; margin-bottom: 1.5em; }
+    .entry-content { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  </style>
+  <style id="css-tailwind" media="not all">
+    /* The base layer of a utility framework (Tailwind preflight). */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+    html { line-height: 1.5; font-family: ui-sans-serif, system-ui, sans-serif; }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3 { font-size: inherit; font-weight: inherit; margin: 0; }
+    a { color: inherit; text-decoration: inherit; }
+    p { margin: 0; }
+    button { font: inherit; color: inherit; background: transparent; padding: 0; }
+    img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+    img, video { max-width: 100%; height: auto; }
+    .entry-content { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  </style>
+  <style id="css-harsh" media="not all">
+    /* The worst case: rules that reach every element, with !important. */
+    * { margin: 0 !important; padding: 0 !important; box-sizing: border-box !important;
+        font-family: "Courier New", monospace !important; color: #c00000 !important;
+        line-height: 1 !important; text-transform: uppercase !important; letter-spacing: 3px !important; }
+    html { font-size: 8px; direction: rtl; }
+    body { background: #fff7d6 !important; }
+    h1, h2, h3 { font-size: 40px !important; }
+    a { color: #00a000 !important; text-decoration: line-through !important; }
+    button, input { all: unset !important; }
+    img, video, iframe, embed, object { max-width: 100% !important; height: auto !important; border: 6px dashed #c00000 !important; }
+    .entry-content { max-width: 720px; margin: 0 auto; }
+  </style>
+  <title>Host with its own CSS - Truepick embed test</title>
+</head>
+<body>
+  <script>
+    (function () {
+      var wanted = new URLSearchParams(location.search).get("css") || "wordpress";
+      var sheet = document.getElementById("css-" + wanted) || document.getElementById("css-wordpress");
+      sheet.media = "all";
+      document.documentElement.setAttribute("data-css", sheet.id.replace("css-", ""));
+    })();
+  </script>
+  <div class="entry-content">
+    <h1 id="probe-h1">A website with its own CSS</h1>
+    <p id="probe-p">The CSS of this page is chosen by the address:
+      <a id="probe-a" href="?css=wordpress">WordPress theme</a>,
+      <a href="?css=tailwind">utility framework</a>,
+      <a href="?css=harsh">worst case</a>.
+      The frames below must look the same in all three, and this text must not change when the frames load.</p>
+    <button id="probe-button" type="button">A button of this website</button>
+    <h2>Job listings</h2>
+    <iframe
+  src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Listings">
+</iframe>
+    <h2>One job</h2>
+    <iframe
+  src="https://app.truepick.ai/en/job-list/43709fc3-0f0f-4cf8-9c94-edc7f20589c4/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="900px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Details">
+</iframe>
+    <p><a href="../">Back to the embed test</a></p>
+  </div>
+</body>
+</html>

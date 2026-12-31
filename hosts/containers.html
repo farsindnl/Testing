@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .scrollbox { height: 320px; overflow: auto; border: 2px solid #94a3b8; border-radius: 8px; padding: 12px; }
+    .flexrow { display: flex; gap: 16px; align-items: flex-start; }
+    .flexrow aside { width: 240px; background: #e2e8f0; border-radius: 8px; padding: 16px; }
+    .narrow { width: 300px; }
+    dialog { width: min(900px, 92vw); max-height: 90vh; overflow: auto; border: 0; border-radius: 12px; padding: 16px; }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
+    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  </style>
+  <title>Embeds inside other containers - Truepick embed test</title>
+</head>
+<body>
+  <main>
+    <h1>Embeds inside other containers</h1>
+    <p class="intro">The same embed code placed where websites usually put it.</p>
+
+    <article class="embed" id="case-scroll"><h3>1. Inside a box that scrolls</h3>
+    <p class="expect">The box is 320px high and the frame is 600px. The box scrolls, and the job list scrolls inside the frame.</p>
+    <div class="scrollbox">
+    <iframe
+  src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Listings">
+</iframe>
+    </div>
+    </article>
+
+    <article class="embed" id="case-modal"><h3>2. Inside a pop-up</h3>
+    <p class="expect">Press the button. The job and its apply form should show in the pop-up.</p>
+    <button type="button" id="open-modal">Open the job in a pop-up</button>
+    <dialog id="job-modal">
+      <div class="bar"><strong>Junior Node.js Developer</strong><button type="button" id="close-modal">Close</button></div>
+      <iframe
+  src="https://app.truepick.ai/en/job-list/43709fc3-0f0f-4cf8-9c94-edc7f20589c4/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="900px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Details">
+</iframe>
+    </dialog>
+    </article>
+
+    <article class="embed" id="case-flex"><h3>3. Next to a side column (flexbox)</h3>
+    <p class="expect">The frame should take the space left beside the grey column.</p>
+    <div class="flexrow">
+      <aside>Side column of the website, 240px wide.</aside>
+      <iframe
+  src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Listings">
+</iframe>
+    </div>
+    </article>
+
+    <article class="embed" id="case-hidden"><h3>4. In a tab that starts hidden</h3>
+    <p class="expect">Press the button. The job list should show at full width, as in the other boxes.</p>
+    <button type="button" id="show-tab">Show the Careers tab</button>
+    <div id="hidden-tab" hidden>
+    <iframe
+  src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Listings">
+</iframe>
+    </div>
+    </article>
+
+    <article class="embed" id="case-narrow"><h3>5. In a 300px column</h3>
+    <p class="expect">The job cards should stack in one column with no sideways scroll.</p>
+    <div class="narrow">
+    <iframe
+  src="https://app.truepick.ai/en/job-list/embed?apiKey=et_moCEb8_dIZnKdgqawhfD_lWEF8Vh-jwS"
+  width="100%"
+  height="600px"
+  frameborder="0"
+  style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"
+  title="Job Listings">
+</iframe>
+    </div>
+    </article>
+    <p class="back"><a href="../">Back to the embed test</a></p>
+  </main>
+  <script>
+    document.getElementById("open-modal").addEventListener("click", function () {
+      document.getElementById("job-modal").showModal();
+    });
+    document.getElementById("close-modal").addEventListener("click", function () {
+      document.getElementById("job-modal").close();
+    });
+    document.getElementById("show-tab").addEventListener("click", function () {
+      document.getElementById("hidden-tab").hidden = false;
+    });
+  </script>
+</body>
+</html>

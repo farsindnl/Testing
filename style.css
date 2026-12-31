@@ -202,3 +202,22 @@ pre {
     overflow-x: auto;
   }
 }
+
+/* Pages in hosts/ */
+.intro {
+  color: #475569;
+  max-width: 70ch;
+  margin: 0 0 1.5rem;
+}
+
+.back {
+  margin-top: 2rem;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em;
+  background: #e2e8f0;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}

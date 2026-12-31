@@ -42,3 +42,18 @@ To test another workspace or job, replace the token and the job ids in `index.ht
 - `script.js`: shows the check result and the embed code in each box.
 - `api/check.js`: the automatic check.
 - `style.css`: the page's look.
+
+## The same embeds on other kinds of website
+
+The pages in `hosts/` put the same embed code on websites that behave differently, for the stability check in taqatechno/taqat-ai-ats issue 991.
+
+| Page | What it checks |
+|---|---|
+| `hosts/css.html?css=wordpress` | A WordPress theme's CSS around the frames |
+| `hosts/css.html?css=tailwind` | A utility framework's base CSS around the frames |
+| `hosts/css.html?css=harsh` | Worst-case CSS: rules on every element with `!important` |
+| `hosts/csp-allowed.html` | A strict Content-Security-Policy that lists Truepick as a frame source |
+| `hosts/csp-blocked.html` | A strict policy that does not list Truepick; the frame must stay empty |
+| `hosts/multiple.html` | Five embeds on one page |
+| `hosts/containers.html` | A scrolling box, a pop-up, a flexbox row, a tab that starts hidden, a 300px column |
+
