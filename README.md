@@ -55,5 +55,6 @@ The pages in `hosts/` put the same embed code on websites that behave differentl
 | `hosts/csp-allowed.html` | A strict Content-Security-Policy that lists Truepick as a frame source |
 | `hosts/csp-blocked.html` | A strict policy that does not list Truepick; the frame must stay empty |
 | `hosts/multiple.html` | Five embeds on one page |
+| `hosts/empty.html` | The message shown when a company has no open jobs (uses a staging test workspace) |
 | `hosts/containers.html` | A scrolling box, a pop-up, a flexbox row, a tab that starts hidden, a 300px column |
 
